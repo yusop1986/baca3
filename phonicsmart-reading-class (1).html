@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhonIcSmart Reading Class — Young 'Alim</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:    #1B7A6A;
+    --teal-lt: #2AA08A;
+    --teal-bg: #E8F5F2;
+    --gold:    #F5A623;
+    --gold-lt: #FDE8BF;
+    --night:   #132A26;
+    --slate:   #4A6360;
+    --white:   #FFFFFF;
+    --off:     #F7FAF9;
+    --border:  #C8DEDA;
+    --red:     #D94040;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--off);
+    color: var(--night);
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--night);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--night);
+    letter-spacing: -1px;
+  }
+  .nav-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .nav-title span { color: var(--gold); }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 600;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--night) !important;
+    padding: .4rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: #e09a1e !important; color: var(--night) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--night) 0%, #1e4a42 60%, var(--teal) 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(245,166,35,.15);
+    border: 1px solid rgba(245,166,35,.4);
+    color: var(--gold);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .3rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: .8rem;
+  }
+  .hero h1 em {
+    color: var(--gold);
+    font-style: normal;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,.75);
+    font-size: 1.05rem;
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+  }
+  .hero-pills {
+    display: flex;
+    gap: .75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .pill {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--white);
+    padding: .45rem 1.1rem;
+    border-radius: 999px;
+    font-size: .875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .pill-icon { font-size: 1rem; }
+  .btn-hero {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--night);
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: .85rem 2.2rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 20px rgba(245,166,35,.4);
+  }
+  .btn-hero:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(245,166,35,.5); }
+
+  /* ── SECTIONS ── */
+  section { padding: 4rem 2rem; }
+  .container { max-width: 880px; margin: 0 auto; }
+  .section-label {
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--teal-lt);
+    margin-bottom: .5rem;
+  }
+  .section-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    color: var(--night);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── WHY ── */
+  .why { background: var(--white); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .why-card {
+    background: var(--off);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .why-card:hover { border-color: var(--teal-lt); box-shadow: 0 4px 16px rgba(27,122,106,.1); }
+  .why-icon {
+    width: 48px; height: 48px;
+    background: var(--teal-bg);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .why-card h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--night);
+    margin-bottom: .4rem;
+  }
+  .why-card p { font-size: .875rem; color: var(--slate); }
+
+  /* ── HOW IT WORKS ── */
+  .how { background: var(--teal-bg); }
+  .steps { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .step {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    border: 1.5px solid var(--border);
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    background: var(--teal);
+    color: var(--white);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body h4 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: .98rem;
+    margin-bottom: .25rem;
+  }
+  .step-body p { font-size: .875rem; color: var(--slate); }
+
+  /* ── TERMS ── */
+  .terms { background: var(--white); }
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .term-item {
+    border-left: 3px solid var(--teal);
+    padding: .8rem 1rem;
+    background: var(--off);
+    border-radius: 0 10px 10px 0;
+  }
+  .term-item h4 {
+    font-weight: 700;
+    font-size: .9rem;
+    color: var(--teal);
+    margin-bottom: .3rem;
+  }
+  .term-item p { font-size: .84rem; color: var(--slate); line-height: 1.5; }
+  .term-highlight { background: var(--gold-lt); border-left-color: var(--gold); }
+  .term-highlight h4 { color: #b07a10; }
+
+  /* ── REGISTRATION FORM ── */
+  .register { background: var(--night); }
+  .register .section-label { color: var(--gold); }
+  .register .section-title { color: var(--white); }
+  .register-intro { color: rgba(255,255,255,.65); margin-bottom: 2rem; font-size: .95rem; }
+
+  .form-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  }
+  .form-section-title {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--teal);
+    border-bottom: 2px solid var(--teal-bg);
+    padding-bottom: .5rem;
+    margin: 1.75rem 0 1.1rem;
+  }
+  .form-section-title:first-child { margin-top: 0; }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: .35rem; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--slate);
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  label .req { color: var(--red); margin-left: 2px; }
+
+  input, select, textarea {
+    padding: .65rem .9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: .95rem;
+    color: var(--night);
+    background: var(--white);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--teal-lt);
+    box-shadow: 0 0 0 3px rgba(42,160,138,.15);
+  }
+  select { cursor: pointer; }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: 1.25rem;
+    background: var(--off);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: .5rem;
+  }
+  .checkbox-row input[type="checkbox"] {
+    width: 18px; height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--teal);
+  }
+  .checkbox-label { font-size: .875rem; color: var(--slate); line-height: 1.5; }
+  .checkbox-label a { color: var(--teal); font-weight: 700; }
+
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--teal);
+    color: var(--white);
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 1.5rem;
+    transition: background .2s, transform .15s;
+    letter-spacing: .02em;
+  }
+  .btn-submit:hover { background: var(--teal-lt); transform: translateY(-1px); }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ── SUCCESS ── */
+  .success-msg {
+    display: none;
+    background: var(--teal-bg);
+    border: 2px solid var(--teal);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .success-msg .success-icon { font-size: 2.5rem; margin-bottom: .75rem; }
+  .success-msg h3 {
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    color: var(--teal);
+    margin-bottom: .5rem;
+  }
+  .success-msg p { color: var(--slate); font-size: .9rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0b1f1c;
+    color: rgba(255,255,255,.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: .85rem;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .form-card { padding: 1.5rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hero { padding: 3.5rem 1.25rem 3rem; }
+    section { padding: 3rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">YA</div>
+    <div class="nav-title">Phonics<span>Smart</span><br>Reading Class</div>
+  </a>
+  <div class="nav-links">
+    <a href="#kenapa">Kenapa Kami</a>
+    <a href="#cara">Cara Kerja</a>
+    <a href="#terma">Terma & Syarat</a>
+    <a href="#daftar" class="nav-cta">Daftar Sekarang</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🎓 Young 'Alim — Reading Class</div>
+    <h1>Anak Anda Boleh Membaca<br>Dalam <em>6 Bulan</em></h1>
+    <p class="hero-sub">Kaedah PhonIcSmart membantu kanak-kanak menguasai kemahiran membaca melalui pendekatan fonik yang sistematik, menyeronokkan, dan berkesan.</p>
+    <div class="hero-pills">
+      <span class="pill"><span class="pill-icon">📚</span> Kaedah Fonik</span>
+      <span class="pill"><span class="pill-icon">⏱️</span> Keputusan dalam 6 bulan</span>
+      <span class="pill"><span class="pill-icon">👧</span> Kelas kecil &amp; fokus</span>
+      <span class="pill"><span class="pill-icon">📱</span> Laporan via School2Me</span>
+    </div>
+    <a href="#daftar" class="btn-hero">Daftar Anak Saya Sekarang →</a>
+  </div>
+</section>
+
+<!-- KENAPA KAMI -->
+<section class="why" id="kenapa">
+  <div class="container">
+    <div class="section-label">Kelebihan Kami</div>
+    <div class="section-title">Mengapa Pilih PhonIcSmart?</div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🔤</div>
+        <h3>Kaedah Fonik Berstruktur</h3>
+        <p>Pendekatan sistematik yang terbukti berkesan untuk membantu kanak-kanak menguasai bacaan dengan tepat dan lancar.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏆</div>
+        <h3>Keputusan dalam 6 Bulan</h3>
+        <p>Dengan kehadiran yang konsisten dan sokongan di rumah, anak anda boleh membaca dalam tempoh 6 bulan.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">👩‍🏫</div>
+        <h3>Guru Berdedikasi</h3>
+        <p>Kelas dikendalikan oleh Teacher Young 'Alim dengan pengalaman dalam pendidikan awal kanak-kanak.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <h3>Penilaian Peringkat</h3>
+        <p>Setiap murid dinilai secara individu dan ditempatkan di peringkat yang sesuai dengan tahap perkembangan mereka.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📱</div>
+        <h3>Komunikasi Mudah</h3>
+        <p>Semua komunikasi rasmi melalui sistem School2Me — laporan kemajuan, notis, dan maklum balas, terus ke telefon anda.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌱</div>
+        <h3>Persekitaran Selamat</h3>
+        <p>Kami mengutamakan kesihatan dan keselamatan setiap murid dalam persekitaran pembelajaran yang kondusif dan ceria.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="how" id="cara">
+  <div class="container">
+    <div class="section-label">Proses Penyertaan</div>
+    <div class="section-title">Cara Menyertai Kelas Kami</div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Isi Borang Pendaftaran</h4>
+          <p>Lengkapkan borang di bawah dengan maklumat ibu bapa dan maklumat anak anda. Hanya mengambil masa 2 minit!</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Guru Akan Hubungi Anda</h4>
+          <p>Kami akan menghubungi anda dalam tempoh 1–2 hari bekerja untuk mengesahkan tempat dan penilaian awal anak anda.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Penilaian Peringkat</h4>
+          <p>Guru akan menilai tahap semasa anak anda dan menempatkan mereka di peringkat yang sesuai untuk kemajuan optimum.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Bayaran & Permulaan Kelas</h4>
+          <p>Invoice akan dikeluarkan setiap 15hb sebelum kitaran kelas bermula. Kelas bermula sebaik sahaja bayaran diterima.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TERMA & SYARAT -->
+<section class="terms" id="terma">
+  <div class="container">
+    <div class="section-label">Terma & Syarat</div>
+    <div class="section-title">Perkara Penting Yang Perlu Diketahui</div>
+    <div class="terms-grid">
+      <div class="term-item">
+        <h4>📅 Jadual & Kehadiran</h4>
+        <p>Kelas mengikut jadual yang ditetapkan. Kehadiran tepat masa amat digalakkan kerana keterlambatan tidak akan diganti.</p>
+      </div>
+      <div class="term-item term-highlight">
+        <h4>💰 Bayaran Kelas</h4>
+        <p>Invoice dikeluarkan setiap 15hb. Semua bayaran adalah <strong>tidak boleh dikembalikan</strong> setelah kelas bermula.</p>
+      </div>
+      <div class="term-item">
+        <h4>🔁 Kelas Gantian</h4>
+        <p>Kelas gantian hanya diberikan jika kelas dibatalkan oleh pihak pusat. Ketidakhadiran peribadi tiada gantian.</p>
+      </div>
+      <div class="term-item">
+        <h4>🎓 Penempatan Tahap</h4>
+        <p>Tahap ditentukan berdasarkan penilaian guru. Pusat berhak menyusun semula tahap untuk faedah anak.</p>
+      </div>
+      <div class="term-item">
+        <h4>🏥 Kesihatan</h4>
+        <p>Kanak-kanak yang tidak sihat diminta untuk tidak hadir bagi menjaga keselamatan murid-murid lain.</p>
+      </div>
+      <div class="term-item term-highlight">
+        <h4>⏰ Caj Masa Lebihan</h4>
+        <p>Masa lebihan melebihi waktu kelas akan dikenakan caj <strong>RM10 per setengah jam</strong> untuk tujuan pengawasan.</p>
+      </div>
+      <div class="term-item">
+        <h4>📸 Media & Dokumentasi</h4>
+        <p>Pusat mungkin mengambil foto/video untuk rekod pendidikan kecuali ibu bapa mengemukakan bantahan bertulis.</p>
+      </div>
+      <div class="term-item">
+        <h4>📢 Komunikasi Rasmi</h4>
+        <p>Semua komunikasi rasmi melalui sistem School2Me. Maklum balas kemajuan semasa sesi yang dijadualkan sahaja.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BORANG DAFTAR -->
+<section class="register" id="daftar">
+  <div class="container">
+    <div class="section-label">Pendaftaran</div>
+    <div class="section-title">Borang Pendaftaran Kelas Membaca</div>
+    <p class="register-intro">Sila lengkapkan borang di bawah. Kami akan menghubungi anda dalam masa 1–2 hari bekerja untuk langkah seterusnya.</p>
+
+    <div class="form-card">
+
+      <!-- Maklumat Ibu Bapa / Penjaga -->
+      <div class="form-section-title">👨‍👩‍👧 Maklumat Ibu Bapa / Penjaga</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Penuh <span class="req">*</span></label>
+          <input type="text" id="parent-name" placeholder="cth. Siti Aminah binti Ahmad" required>
+        </div>
+        <div class="form-group">
+          <label>Nombor Telefon <span class="req">*</span></label>
+          <input type="tel" id="parent-phone" placeholder="cth. 012-3456789" required>
+        </div>
+        <div class="form-group">
+          <label>E-mel</label>
+          <input type="email" id="parent-email" placeholder="cth. example@email.com">
+        </div>
+        <div class="form-group">
+          <label>Hubungan dengan Anak <span class="req">*</span></label>
+          <select id="relation">
+            <option value="">-- Pilih --</option>
+            <option>Ibu</option>
+            <option>Bapa</option>
+            <option>Penjaga</option>
+            <option>Lain-lain</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Maklumat Anak -->
+      <div class="form-section-title">🧒 Maklumat Anak</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Penuh Anak <span class="req">*</span></label>
+          <input type="text" id="child-name" placeholder="Nama seperti dalam sijil lahir" required>
+        </div>
+        <div class="form-group">
+          <label>Tarikh Lahir <span class="req">*</span></label>
+          <input type="date" id="child-dob" required>
+        </div>
+        <div class="form-group">
+          <label>Jantina <span class="req">*</span></label>
+          <select id="gender">
+            <option value="">-- Pilih --</option>
+            <option>Lelaki</option>
+            <option>Perempuan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Pengalaman Membaca Sebelum Ini</label>
+          <select id="exp">
+            <option value="">-- Pilih --</option>
+            <option>Belum pernah belajar</option>
+            <option>Kenal huruf sahaja</option>
+            <option>Boleh eja sedikit</option>
+            <option>Boleh membaca perkataan mudah</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Maklumat Kesihatan -->
+      <div class="form-section-title">🏥 Maklumat Kesihatan (Jika Berkenaan)</div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Keperluan Khas / Alahan / Keadaan Perubatan</label>
+          <textarea id="health" placeholder="Sila nyatakan jika ada keadaan perubatan, keperluan pembelajaran khas, atau alahan yang perlu diketahui oleh guru..."></textarea>
+        </div>
+      </div>
+
+      <!-- Maklumat Kelas -->
+      <div class="form-section-title">📋 Pilihan Kelas</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Hari Pilihan <span class="req">*</span></label>
+          <select id="day">
+            <option value="">-- Pilih --</option>
+            <option>Isnin</option>
+            <option>Selasa</option>
+            <option>Rabu</option>
+            <option>Khamis</option>
+            <option>Jumaat</option>
+            <option>Sabtu</option>
+            <option>Ahad</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Masa Pilihan</label>
+          <select id="time-pref">
+            <option value="">-- Pilih --</option>
+            <option>Pagi (8:00 – 12:00)</option>
+            <option>Tengah Hari (12:00 – 2:00)</option>
+            <option>Petang (2:00 – 6:00)</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Bagaimana Anda Mengetahui Tentang Kami?</label>
+          <select id="referral">
+            <option value="">-- Pilih --</option>
+            <option>Media sosial (Facebook / Instagram)</option>
+            <option>WhatsApp kawan / keluarga</option>
+            <option>Ibu bapa lain</option>
+            <option>Google / carian internet</option>
+            <option>Melihat terus di pusat</option>
+            <option>Lain-lain</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Pengakuan -->
+      <div class="form-section-title">✅ Pengakuan</div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="agree">
+        <span class="checkbox-label">
+          Saya telah membaca, memahami, dan bersetuju untuk mematuhi semua <a href="#terma">Terma &amp; Syarat</a> Program Reading Class Young 'Alim. Saya memahami bahawa semua bayaran adalah tidak boleh dikembalikan setelah kelas bermula.
+        </span>
+      </label>
+
+      <button class="btn-submit" onclick="submitForm()">Hantar Borang Pendaftaran →</button>
+
+      <div class="success-msg" id="success">
+        <div class="success-icon">🎉</div>
+        <h3>Pendaftaran Berjaya Dihantar!</h3>
+        <p>Terima kasih kerana mendaftarkan anak anda dalam Program PhonIcSmart Reading Class Young 'Alim. Kami akan menghubungi anda dalam tempoh 1–2 hari bekerja. Nantikan!</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>PhonIcSmart Reading Class — Young 'Alim</strong> · Semua hak terpelihara</p>
+  <p style="margin-top:.4rem">Komunikasi rasmi melalui sistem <strong>School2Me</strong></p>
+</footer>
+
+<script>
+function submitForm() {
+  const required = {
+    'parent-name': 'Nama ibu bapa / penjaga',
+    'parent-phone': 'Nombor telefon',
+    'relation': 'Hubungan dengan anak',
+    'child-name': 'Nama anak',
+    'child-dob': 'Tarikh lahir anak',
+    'gender': 'Jantina anak',
+    'day': 'Hari pilihan',
+  };
+  for (const [id, label] of Object.entries(required)) {
+    const el = document.getElementById(id);
+    if (!el.value.trim()) {
+      el.focus();
+      el.style.borderColor = 'var(--red)';
+      el.addEventListener('input', () => el.style.borderColor = '', { once: true });
+      alert('Sila lengkapkan: ' + label);
+      return;
+    }
+  }
+  if (!document.getElementById('agree').checked) {
+    alert('Sila setujui Terma & Syarat sebelum menghantar borang.');
+    return;
+  }
+  // Hide button, show success
+  document.querySelector('.btn-submit').style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+  document.getElementById('success').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
